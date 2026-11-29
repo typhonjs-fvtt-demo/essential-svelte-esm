@@ -75,7 +75,7 @@ export function createMenuItems({ application, trailingHR = false } = {})
       {
          label: 'Focus Chaining',
          icon: `fas fa-window-restore`,
-         onPress: async ({ focusSource }) =>
+         onPress: /** @type {TJSMenuData.Item.OnPressHandler} */ (async ({ focusSource }) =>
          {
             // Pass `focusSource` as the SvelteApp option.
             const result = await TJSDialog.prompt({
@@ -94,7 +94,7 @@ export function createMenuItems({ application, trailingHR = false } = {})
             // While not explicitly necessary in most cases returning `true` indicates that focus continuation
             // resolution will be handled and the originating menu will skip applying automatic focus resolution.
             return true;
-         }
+         })
       }
    ];
 
