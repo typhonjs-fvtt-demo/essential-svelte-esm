@@ -17,6 +17,7 @@ Hooks.on('init', () =>
 
    try
    {
+      // @ts-expect-error - Attempt to parse session storage item and set to `sidebarTabs`` state.
       sidebarTabs = JSON.parse(window.sessionStorage.getItem(sessionConstants.sidebarTabs));
    }
    catch { /**/ }
