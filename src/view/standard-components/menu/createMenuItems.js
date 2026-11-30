@@ -2,9 +2,9 @@ import { TJSDialog }       from '#runtime/svelte/application';
 
 import MenuItem            from './MenuItem.svelte';
 
-/** 
+/**
  * @import { SvelteApp }   from '#runtime/svelte/application';
- * 
+ *
  * @import { TJSMenuData } from '#standard/component/menu';
  */
 
@@ -75,7 +75,7 @@ export function createMenuItems({ application, trailingHR = false } = {})
       {
          label: 'Focus Chaining',
          icon: `fas fa-window-restore`,
-         onPress: /** @type {TJSMenuData.Item.OnPressHandler} */ (async ({ focusSource }) =>
+         onPress: /** @satisfies {TJSMenuData.Item.OnPressHandler} */ (async ({ focusSource }) =>
          {
             // Pass `focusSource` as the SvelteApp option.
             const result = await TJSDialog.prompt({

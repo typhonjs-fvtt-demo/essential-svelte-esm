@@ -76,7 +76,7 @@ export class MenuItems
       items.push({
          icon: 'fas fa-copy',
          label: 'Copy JSON',
-         onPress: /** @type {TJSMenuData.Item.OnPressHandler} */ (async ({ event }) =>
+         onPress: /** @satisfies {TJSMenuData.Item.OnPressHandler} */ (async ({ event }) =>
          {
             // An example where cross-realm / window handling is important. To copy data to the clipboard when popped
             // out you must provide the current active window which is done via `CrossRealm.browser.getWindow(event)`.
