@@ -13,7 +13,6 @@ import {
    SidebarCustomTabApp,
    GameSettingArrayObjectApp,
    TJSDataFieldApp,
-   TJSDocDataFieldApp,
    TJSGameSettingWithUIApp }     from './foundry';
 
 import {
@@ -245,8 +244,7 @@ export class MenuApplication extends SvelteApp
             entries: [
                { title: 'Reactive Document (Basic)', class: BasicDocumentApp },
                { title: 'Reactive Embedded Collections', class: EmbeddedDocApplication },
-               { title: 'Reactive DataFields', class: TJSDataFieldApp },
-               { title: 'Reactive Document DataFields', class: TJSDocDataFieldApp }
+               { title: 'Reactive DataFields', class: TJSDataFieldApp }
             ]
          },
          {
