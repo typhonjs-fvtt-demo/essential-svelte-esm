@@ -88,7 +88,7 @@
    }
 
    .row {
-      --tjs-input-number-width: 4rem;
+      --tjs-input-number-width: 5rem;
       --tjs-input-number-text-align: center;
       display: flex;
       gap: 0.5rem;
