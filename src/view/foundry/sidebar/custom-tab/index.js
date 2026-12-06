@@ -13,7 +13,7 @@ export *                      from './SidebarCustomTabApp.js';
  */
 Hooks.on('init', () =>
 {
-   let sidebarTabs = { custom: false, remove: false, replace: false };
+   let sidebarTabs = { tabAdd: false, tabRemove: false, tabReplace: false };
 
    try
    {
@@ -22,7 +22,7 @@ Hooks.on('init', () =>
    }
    catch { /**/ }
 
-   if (sidebarTabs?.custom)
+   if (sidebarTabs?.tabAdd)
    {
       FVTTSidebarControl.add({
          id: 'custom-tab',
@@ -40,7 +40,13 @@ Hooks.on('init', () =>
       });
    }
 
-   if (sidebarTabs?.replace)
+   // Remove the `journal` tab. Note: removing tabs is not recommended but is possible.
+   if (sidebarTabs?.tabRemove)
+   {
+      FVTTSidebarControl.remove({ id: 'journal' });
+   }
+
+   if (sidebarTabs?.tabReplace)
    {
       FVTTSidebarControl.replace({
          id: 'combat',
@@ -69,11 +75,5 @@ Hooks.on('init', () =>
             hoverCombatant: () => void 0
          }
       });
-   }
-
-   // Remove the `journal` tab. Note: removing tabs is not recommended but is possible.
-   if (sidebarTabs?.remove)
-   {
-      FVTTSidebarControl.remove({ id: 'journal' });
    }
 });
