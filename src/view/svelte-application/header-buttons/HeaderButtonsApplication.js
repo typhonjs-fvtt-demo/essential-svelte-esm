@@ -26,12 +26,10 @@ export class HeaderButtonsApplication extends SvelteApp
          // headerIcon: 'fas fa-cogs',    // You may also use a Font Awesome icon.
          // headerIcon: 'modules/essential-svelte-esm/assets/svg/alien-icon.svg',   // You may also use SVG.
          width: 600,
-         height: 200,
+         height: 'auto',
 
          // TRL supports programmatic setting of max / min height & width.
-         maxHeight: 200,
-         minHeight: 200,
-         minWidth: 385,
+         minWidth: 400,
 
          svelte: {
             class: HeaderButtonsAppShell,
