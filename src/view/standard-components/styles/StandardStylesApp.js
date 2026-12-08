@@ -19,7 +19,7 @@ export class StandardStylesApp extends SvelteApp
          classes: ['tjs-essential-svelte-esm'],
          resizable: true,
          width: 1200,
-         height: 825,
+         height: 'auto',
 
          svelte: {
             class: StandardStylesAppShell,
