@@ -3,7 +3,7 @@
 
    import CQDemoColorBars     from './CQDemoColorBars.svelte';
 
-   /** 
+   /**
     * @import { SvelteApp }   from '#runtime/svelte/application';
     * @import { AppShell }    from '#runtime/svelte/component/application';
     */
@@ -110,35 +110,35 @@
    }
 
    // Reveal `row-2` when `height` is greater than 265px.
-   @container tjs-app-content (height >= 265px) {
+   @container tjs-app-content (height >= 300px) {
       div.row-2 {
          display: block;
       }
    }
 
    // Reveal `row-3` when `height` is greater than 265px.
-   @container tjs-app-content (height >= 300px) {
+   @container tjs-app-content (height >= 350px) {
       div.row-3 {
          display: block;
       }
    }
 
    // Reveal `row-4` when `height` is greater than 265px.
-   @container tjs-app-content (height >= 350px) {
+   @container tjs-app-content (height >= 400px) {
       div.row-4 {
          display: block;
       }
    }
 
    // Reveal `row-5` when `height` is greater than 265px.
-   @container tjs-app-content (height >= 400px) {
+   @container tjs-app-content (height >= 450px) {
       div.row-5 {
          display: block;
       }
    }
 
    // Reveal `row-6` when `height` is greater than 265px.
-   @container tjs-app-content (height >= 450px) {
+   @container tjs-app-content (height >= 500px) {
       div.row-6 {
          display: block;
       }
