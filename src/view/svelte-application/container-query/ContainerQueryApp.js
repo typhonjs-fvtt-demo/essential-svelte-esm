@@ -19,8 +19,8 @@ export class ContainerQueryApp extends SvelteApp
          resizable: true,
          minimizable: true,
          width: 534,
-         height: 320,
-         minHeight: 320,
+         height: 345,
+         minHeight: 345,
          minWidth: 334,
 
          // You may explicitly set the CQ type. By default, the CQ type is `inline-size`. Other options are 'size' and

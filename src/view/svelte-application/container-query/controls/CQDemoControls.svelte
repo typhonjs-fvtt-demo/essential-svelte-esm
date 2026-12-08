@@ -1,71 +1,69 @@
 <script>
-   import { getContext }   from 'svelte';
+   import { getContext }      from 'svelte';
+
+   /**
+    * @import { SvelteApp }   from '#runtime/svelte/application';
+    * @import { AppShell }    from '#runtime/svelte/component/application';
+    */
 
    // The following is to support this demo showcasing the dynamic application of CQ and protection the app shells
    // have to enable / disable CQ when positional `width` or `height` changes to `auto`. `inline-size` CQ is
    // indeterminate when `width` is `auto`. `size` CQ is indeterminate when either `width` or `height` is `auto`.
 
-   /** @type {import('#runtime/svelte/application').SvelteApp.Context.External} */
+   /** @type {SvelteApp.Context.External} */
    const { application } = getContext('#external');
 
-   /** @type {import('#runtime/svelte/component/application').AppShell.Context.InternalAppStores} */
+   /** @type {AppShell.Context.InternalAppStores} */
    const {
       contentWidth,
-      contentHeight,
-      elementRoot } = getContext('#internal').stores;
+      contentHeight } = getContext('#internal').stores;
 
    const {
-      resizeObservableHeight,
-      resizeObservableWidth } = application.position.stores;
+      hasVariableHeight,
+      hasVariableWidth } = application.position.stores;
 
    const { containerQueryType } = application.reactive.storeAppOptions;
 
-   let heightAuto = $resizeObservableHeight;
-   let widthAuto = $resizeObservableWidth;
+   let heightAuto = $hasVariableHeight;
+   let widthAuto = $hasVariableWidth;
 
-   $: application.position.height = heightAuto ? 'auto' : $elementRoot?.offsetHeight ?? void 0;
-   $: application.position.width = widthAuto ? 'auto' : $elementRoot?.offsetWidth ?? void 0;
-
-   $: if (!$resizeObservableHeight) { heightAuto = false; }
-   $: if (!$resizeObservableWidth) { widthAuto = false; }
+   $: application.position.height = heightAuto ? 'auto' : null;
+   $: application.position.width = widthAuto ? 'auto' : null;
 </script>
 
-<!-- Use `standard-form` class from Foundry / core styles -->
-<section class=standard-form>
-   <fieldset>
-      <legend>App Window Content Constraints</legend>
-      <div class=row>
-         <label>
-            <span>Width:</span>
-            <input type=text value={`${Math.floor($contentWidth)}px`} readonly />
-         </label>
-         <label>
-            <span>Height:</span>
-            <input type=text value={`${Math.floor($contentHeight)}px`} readonly />
-         </label>
-      </div>
-      <div class=row>
-         <label>
-            <span>Width (auto):</span>
-            <input type=checkbox bind:checked={widthAuto} />
-         </label>
-         <label>
-            <span>Height (auto):</span>
-            <input type=checkbox bind:checked={heightAuto} />
-         </label>
-      </div>
-      <div class=row>
-         <label>
-            <span>Container Query Type:</span>
-            <select bind:value={$containerQueryType}>
-               <option value={void 0}>None</option>
-               <option value={'inline-size'}>inline-size</option>
-               <option value={'size'}>size</option>
-            </select>
-         </label>
-      </div>
-   </fieldset>
-</section>
+<fieldset class="tjs-panel-content tjs-panel-content--flex-col">
+   <legend class=tjs-panel-legend>App Window Content Constraints</legend>
+   <div class=row>
+      <label>
+         <span>Width:</span>
+         <input type=text value={`${Math.floor($contentWidth)}px`} readonly />
+      </label>
+      <label>
+         <span>Height:</span>
+         <input type=text value={`${Math.floor($contentHeight)}px`} readonly />
+      </label>
+   </div>
+   <div class=row>
+      <label>
+         <span>Width (auto):</span>
+         <input type=checkbox bind:checked={widthAuto} />
+      </label>
+      <label>
+         <span>Height (auto):</span>
+         <input type=checkbox bind:checked={heightAuto} />
+      </label>
+   </div>
+   <div class=row>
+      <label>
+         <span>Container Query Type:</span>
+         <select bind:value={$containerQueryType}>
+            <option value={void 0}>None</option>
+            <option value={'inline-size'}>inline-size</option>
+            <option value={'size'}>size</option>
+         </select>
+      </label>
+   </div>
+</fieldset>
 
 <style lang=scss>
    div {
@@ -90,17 +88,8 @@
       }
    }
 
-   .standard-form {
-      display: flex;
+   fieldset {
       margin: auto auto 0 auto;
-
-      height: fit-content;
-      width: fit-content;
-
-      fieldset {
-         justify-content: center;
-         gap: 0.25rem;
-         padding: 0.5rem;
-      }
+      justify-content: center;
    }
 </style>

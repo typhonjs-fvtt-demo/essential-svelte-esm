@@ -105,7 +105,7 @@
 
    input { color: white; margin: 3px 6px }
    input[type=range] { max-width: 5em }
-   input[type=text] { max-width: 2.75em }
+   input[type=text] { max-width: 3rem; text-align: center }
 
    select {
       color: white;

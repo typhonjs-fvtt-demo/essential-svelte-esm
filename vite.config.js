@@ -39,6 +39,8 @@ export default ({ mode }) =>
       cacheDir: '../.vite-cache',      // Relative from root directory.
 
       resolve: {
+         // Used in bundling particularly during development. If you npm-link packages to your project add them here.
+         dedupe: ['svelte'],
          conditions: ['browser', 'import']
       },
 

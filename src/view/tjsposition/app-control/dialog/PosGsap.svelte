@@ -1,26 +1,53 @@
 <script>
-   import { MathRandom }   from '#runtime/math/util';
+   import { MathRandom }               from '#runtime/math/util';
 
    import {
       getGsapEasingFunc,
       gsapEasingList,
-      GsapCompose }        from '#runtime/svelte/animate/gsap';
+      GsapCompose }                    from '#runtime/svelte/animate/gsap';
 
-   // Imports the loading code / automatic GSAP plugin registration.
+   /** 
+    * @import { GsapEasingReference }  from '#runtime/svelte/animate/gsap';
+    * @import { TJSPosition }          from '#runtime/svelte/store/position';
+    */   
+
+      // Imports the loading code / automatic GSAP plugin registration.
    import '#runtime/svelte/animate/gsap/plugin/CustomEase';
    import '#runtime/svelte/animate/gsap/plugin/MotionPathPlugin';
    import '#runtime/svelte/animate/gsap/plugin/bonus/CustomWiggle';
 
-   export let position = void 0;
+
+   /** @type {TJSPosition} */
+   export let position;
 
    // Defines a custom ease w/ the CustomWiggle plugin. This is used below to set a variable amount of wiggle count
    // depending on the duration of the animation; more wiggles the lower the duration.
    const customWiggle = (count = 10, type = 'anticipate') => `wiggle({ wiggles: ${count}, type: ${type} })`;
 
+   /** @type {GsapEasingReference} */
    let easeName = 'linear';
+
    let duration = 1;
-   let gsapTimeline, gsapTween;
-   let innerHeight, innerWidth;
+
+   /** 
+    * GSAP timeline instance.
+    * 
+    * @type {Record<string, any> | undefined}
+    */   
+   let gsapTimeline;
+
+   /** 
+    * GSAP tween instance.
+    * 
+    * @type {Record<string, any> | undefined}
+    */   
+   let gsapTween;
+
+   /** @type {number} */
+   let innerHeight;
+
+   /** @type {number} */
+   let innerWidth;
 
    $: ease = getGsapEasingFunc(easeName);
 
@@ -85,9 +112,9 @@
    }
 </script>
 
-<svelte:window bind:innerWidth bind:innerHeight/>
+<svelte:window bind:innerWidth bind:innerHeight />
 
-<section>
+<section class=tjs-panel-content>
    <div>
       <label>Duration:
          <input type=range min=0 max=3 step=0.1 bind:value={duration}>
@@ -121,11 +148,6 @@
       display: flex;
       flex-direction: column;
       gap: 0.5em;
-
-      background: var(--overlay-background-color);
-      border: var(--overlay-border);
-      border-radius: var(--overlay-border-radius);
-      padding: var(--overlay-padding);
 
       input[type=text] {
          max-width: 2.5em;

@@ -1,15 +1,22 @@
 <script>
+   import { getContext }         from 'svelte';
+
    import { ApplicationShell }   from '#runtime/svelte/component/application';
 
    import { TJSInput }           from '#standard/component/form';
    import { TJSSideSlideLayer }  from '#standard/component/layer/side-slide';
 
    import { createLayerProps }   from './createLayerProps.js';
-   import { createUIData }       from './createUIData.js';
 
-   export let elementRoot = void 0;
+   /** 
+    * @import { External }       from './types';
+    */
 
-   const { stores, inputs } = createUIData();
+   /** @type {HTMLElement} */
+   export let elementRoot;
+
+   /** @type {External} */
+   const { stores, inputs } = getContext('#external');
 
    // Bound stores must be defined at the top level, so destructure them.
    const { allowLocking, clickToOpen, duration, easingIn, easingOut, side, top } = stores;
@@ -49,26 +56,23 @@
          </p>
       </section>
 
-      <!-- Use `standard-form` class from Foundry / core styles -->
-      <section class=standard-form>
-         <fieldset>
-            <legend>Side Slide Controls</legend>
+      <fieldset class="tjs-panel-content tjs-panel-content--flex-col">
+         <legend class=tjs-panel-legend>Side Slide Controls</legend>
 
-            <div class=row>
-               <TJSInput input={inputs.side} />
-               <TJSInput input={inputs.easingIn} />
-               <TJSInput input={inputs.easingOut} />
-            </div>
+         <div class=row>
+            <TJSInput input={inputs.side} />
+            <TJSInput input={inputs.easingIn} />
+            <TJSInput input={inputs.easingOut} />
+         </div>
 
-            <div class=grid>
-               <TJSInput input={inputs.duration} />
-               <TJSInput input={inputs.allowLocking} />
+         <div class=grid>
+            <TJSInput input={inputs.duration} />
+            <TJSInput input={inputs.allowLocking} />
 
-               <TJSInput input={inputs.top} />
-               <TJSInput input={inputs.clickToOpen} />
-            </div>
-         </fieldset>
-      </section>
+            <TJSInput input={inputs.top} />
+            <TJSInput input={inputs.clickToOpen} />
+         </div>
+      </fieldset>
    </main>
 </ApplicationShell>
 
@@ -89,12 +93,6 @@
    }
 
    main {
-      // Create forced stacking context; this is necessary as the `blur` on `window-content` for dark mode for core
-      // forces a stacking context. This ensures that light mode also has the same stacking context for the side slide
-      // layer.
-      position: relative;
-      z-index: 0;
-
       display: flex;
       flex-direction: column;
       gap: 0.5em;
@@ -103,8 +101,8 @@
       // Alignment number inputs / TJSInputRangeNumber.
       --tjs-input-number-text-align: center;
 
-      // Provide a margin for the side slide layer offsetting it further right / up.
-      --tjs-side-slide-layer-margin: 0 -8px 0 -8px;
+      // Provide a margin for the side slide layer offsetting it down and out from left / right border.
+      --tjs-side-slide-layer-margin: 8px 8px 0 8px;
 
       // An example of changing the side slide layer tab size
       //--tjs-side-slide-layer-item-diameter: 50px;

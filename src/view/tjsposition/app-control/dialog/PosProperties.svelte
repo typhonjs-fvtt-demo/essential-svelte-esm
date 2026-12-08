@@ -1,37 +1,44 @@
 <script>
    /**
-    * @type {import('#runtime/svelte/store/position').TJSPosition}
+    * This component provides the properties panel of the secondary dialog that pops up controlling the main apps position store.
+    * 
+    * @componentDescription 
     */
-   export let position = void 0;
 
-   let top, left, width, height, rotateX, rotateY, rotateZ, scale, transformOrigin, zIndex;
+   /** 
+    * @import { TJSPosition } from '#runtime/svelte/store/position';
+    */   
 
-   let minWidth, minHeight, maxWidth, maxHeight;
+   /**
+    * The controlled app position store.
+    * 
+    * @type {TJSPosition}
+    */
+   export let position;
 
-   ({top, left, width, height, rotateX, rotateY, rotateZ, scale, transformOrigin, zIndex} = position.stores);
+   const { top, left, width, height, rotateX, rotateY, rotateZ, scale, transformOrigin, zIndex } = position.stores;
 
-   ({minWidth, minHeight, maxWidth, maxHeight} = position.stores);
+   const { minWidth, minHeight, maxWidth, maxHeight } = position.stores;
 
-   let innerWidth, innerHeight;
-   let nullishRotateX, nullishRotateY, nullishRotateZ, nullishScale;
+   /** @type {number} */
+   let innerWidth;
 
-   $: if (rotateX) { nullishRotateX = Number.isFinite($rotateX) ? $rotateX : 'null'; }
-   $: if (rotateY) { nullishRotateY = Number.isFinite($rotateY) ? $rotateY : 'null'; }
-   $: if (rotateZ) { nullishRotateZ = Number.isFinite($rotateZ) ? $rotateZ : 'null'; }
+   /** @type {number} */
+   let innerHeight;
 
-   $: if (scale) { nullishScale = Number.isFinite($scale) ? $scale : 'null'; }
-
-   let nullishMinWidth, nullishMinHeight, nullishMaxWidth, nullishMaxHeight;
-
-   $: if (minWidth) { nullishMinWidth = Number.isFinite($minWidth) ? $minWidth : 'null'; }
-   $: if (minHeight) { nullishMinHeight = Number.isFinite($minHeight) ? $minHeight : 'null'; }
-   $: if (maxWidth) { nullishMaxWidth = Number.isFinite($maxWidth) ? $maxWidth : 'null'; }
-   $: if (maxHeight) { nullishMaxHeight = Number.isFinite($maxHeight) ? $maxHeight : 'null'; }
+   $: nullishMinWidth = String($minWidth);
+   $: nullishMinHeight = String($minHeight);
+   $: nullishMaxWidth = String($maxWidth);
+   $: nullishMaxHeight = String($maxHeight);
+   $: nullishRotateX = String($rotateX);
+   $: nullishRotateY = String($rotateY);
+   $: nullishRotateZ = String($rotateZ);
+   $: nullishScale = String($scale);
 </script>
 
 <svelte:window bind:innerWidth bind:innerHeight/>
 
-<section>
+<section class=tjs-panel-content>
    <div>
       <label>top:
          <input type=range min=0 max={innerHeight} bind:value={$top}>
@@ -126,11 +133,6 @@
       display: flex;
       flex-direction: column;
       gap: 0.5em;
-
-      background: var(--overlay-background-color);
-      border: var(--overlay-border);
-      border-radius: var(--overlay-border-radius);
-      padding: var(--overlay-padding);
 
       input[type=text] {
          max-width: 4em;

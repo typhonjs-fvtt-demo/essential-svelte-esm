@@ -1,3 +1,5 @@
+import { isObject }                       from '#runtime/util/object';
+
 import MyChatMessage                      from './MyChatMessage.svelte';
 
 export { default as ChatDialogContent }   from './ChatDialogContent.svelte';
@@ -28,13 +30,15 @@ Hooks.once('ready', () =>
       // associated with your module and has a Svelte component attached to the message content.
       const flagData = message.getFlag('essential-svelte-esm', 'data');
 
-      if (typeof flagData === 'object' && !message._svelteComponent)
+      // @ts-expect-error - adhoc property check.
+      if (isObject(flagData) && !message._svelteComponent)
       {
          // Find existing chat message element already rendered and attach Svelte component.
          const el = document.querySelector(`.message[data-message-id="${message.id}"] .message-content`);
          if (el)
          {
             // Add the svelte component to the message instance loaded in client side memory.
+            // @ts-expect-error - adhoc property access.
             message._svelteComponent = new MyChatMessage({ target: el, props: flagData });
          }
       }
@@ -63,13 +67,15 @@ Hooks.once('init', () =>
       // associated with your module and has a Svelte component attached to the message content.
       const flagData = message.getFlag('essential-svelte-esm', 'data');
 
-      if (typeof flagData === 'object')
+      if (isObject(flagData))
       {
+         // @ts-expect-error - html is an element.
          const messageContentEl = html.querySelector(`.message-content`);
 
          if (messageContentEl)
          {
             // Add the svelte component to the message instance loaded in client side memory.
+            // @ts-expect-error - adhoc property access.
             message._svelteComponent = new MyChatMessage({ target: messageContentEl, props: flagData });
          }
       }
@@ -85,12 +91,15 @@ Hooks.on('preDeleteChatMessage', (message) =>
 {
    // Find associated flag data scoped to your module ID. This is the easiest way to determine that this message is
    // associated with your module and has a Svelte component attached to the message content.
+   // @ts-expect-error - No default hook definition - message is ChatMessage.
    const flagData = message.getFlag('essential-svelte-esm', 'data');
 
    // Also ensure that the Svelte component exists
-   if (typeof flagData === 'object' && typeof message?._svelteComponent?.$destroy === 'function')
+   // @ts-expect-error - adhoc property check.
+   if (isObject(flagData) && typeof message?._svelteComponent?.$destroy === 'function')
    {
       // Manually destroy Svelte component when the chat message document is being deleted.
+      // @ts-expect-error - adhoc property access.
       message._svelteComponent.$destroy();
    }
 });

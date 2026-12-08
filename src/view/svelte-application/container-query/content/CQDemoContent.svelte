@@ -1,19 +1,24 @@
 <script>
-   import { getContext }   from 'svelte';
+   import { getContext }      from 'svelte';
 
-   import CQDemoColorBars  from './CQDemoColorBars.svelte';
+   import CQDemoColorBars     from './CQDemoColorBars.svelte';
+
+   /**
+    * @import { SvelteApp }   from '#runtime/svelte/application';
+    * @import { AppShell }    from '#runtime/svelte/component/application';
+    */
 
    /**
     * When a component is embedded in an app shell there is an `#internal` context w/ additional stores. `cqEnabled`
     * has the enabled state for container queries.
     *
-    * @type {import('#runtime/svelte/component/application').AppShell.Context.InternalAppStores}
+    * @type {AppShell.Context.InternalAppStores}
     */
    const { cqEnabled } = getContext('#internal').stores;
 
    // Create a dynamic CQ disabled message based on CQ state ---------------------------------------------------------
 
-   /** @type {import('#runtime/svelte/application').SvelteApp.Context.External} */
+   /** @type {SvelteApp.Context.External} */
    const { application } = getContext('#external');
 
    const { containerQueryType } = application.reactive.storeAppOptions;
@@ -105,35 +110,35 @@
    }
 
    // Reveal `row-2` when `height` is greater than 265px.
-   @container tjs-app-content (height >= 265px) {
+   @container tjs-app-content (height >= 300px) {
       div.row-2 {
          display: block;
       }
    }
 
    // Reveal `row-3` when `height` is greater than 265px.
-   @container tjs-app-content (height >= 300px) {
+   @container tjs-app-content (height >= 350px) {
       div.row-3 {
          display: block;
       }
    }
 
    // Reveal `row-4` when `height` is greater than 265px.
-   @container tjs-app-content (height >= 350px) {
+   @container tjs-app-content (height >= 400px) {
       div.row-4 {
          display: block;
       }
    }
 
    // Reveal `row-5` when `height` is greater than 265px.
-   @container tjs-app-content (height >= 400px) {
+   @container tjs-app-content (height >= 450px) {
       div.row-5 {
          display: block;
       }
    }
 
    // Reveal `row-6` when `height` is greater than 265px.
-   @container tjs-app-content (height >= 450px) {
+   @container tjs-app-content (height >= 500px) {
       div.row-6 {
          display: block;
       }

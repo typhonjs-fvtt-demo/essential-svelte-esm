@@ -18,10 +18,10 @@ export class ColorPickerApp extends SvelteApp
          title: 'TJSColordPicker',
          classes: ['tjs-essential-svelte-esm'],
          resizable: false,
-         width: 725,
-         height: 860,
-         minWidth: 725,
-         minHeight: 860,
+         width: 750,
+         height: 885,
+         minWidth: 750,
+         minHeight: 885,
 
          svelte: {
             class: ColorPickerAppShell,

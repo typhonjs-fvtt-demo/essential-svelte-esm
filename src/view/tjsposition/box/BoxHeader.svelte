@@ -1,9 +1,7 @@
 <script>
-   import { gsapEasingList }  from '#runtime/svelte/animate/gsap';
+   import { gsapEasingList }           from '#runtime/svelte/animate/gsap';
 
-   import { boxStore }        from './store/boxStore.js';
-
-   export let controls = void 0;
+   import { boxStore }                 from './store/boxStore.js';
 
    const storeStagger = boxStore.animate.stores.stagger;
    const storeDuration = boxStore.animate.stores.duration;
@@ -12,7 +10,6 @@
    const storeAuto = boxStore.stores.auto;
    const storeDebug = boxStore.stores.debug;
    const storeLabels = boxStore.stores.labels;
-   const storePCL = boxStore.stores.pclEnabled;
    const storeValidator = boxStore.stores.validatorEnabled;
 </script>
 
@@ -49,9 +46,7 @@
          <label><input type=checkbox bind:checked={$storeLabels}>Labels</label>
       </div>
       <div class=flex>
-         <span data-tooltip="Position Control Layer">PCL:</span>
-         <label><input type=checkbox bind:checked={$storePCL}>Enable</label>
-         <button on:click={() => boxStore.save(controls.export())} style="margin-left: 0.25em">Save</button>
+         <button on:click={() => boxStore.save()} style="margin-left: 0.25em">Save</button>
          <button on:click={() => boxStore.restore()}>Restore</button>
       </div>
    </div>
@@ -60,7 +55,7 @@
          <label class=duration>
             Duration (seconds):
             <input type=range min=0 max=3 step=0.1 bind:value={$storeDuration}>
-            <input type=text bind:value={$storeDuration} readonly>
+            <input type=number bind:value={$storeDuration} readonly>
          </label>
       </div>
       <div class=flex>
@@ -115,7 +110,7 @@
 
    input { color: white; margin: 3px 3px }
    input[type=range] { max-width: 3.75em }
-   input[type=text] { max-width: 2em; pointer-events: none; }
+   input[type=number] { max-width: 3em; pointer-events: none; text-align: center; }
 
    select {
       color: white;

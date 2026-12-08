@@ -1,9 +1,14 @@
 <script>
-   import { ApplicationShell }   from '#runtime/svelte/component/application';
+   import { ApplicationShell }            from '#runtime/svelte/component/application';
 
-   import { TJSContentEdit }     from '#standard/component/fvtt/editor';
+   import { TJSContentEdit }              from '#standard/component/fvtt/editor';
 
-   export let elementRoot = void 0;
+   /** 
+    * @import { TJSContentEditOptions }   from '#standard/component/fvtt/editor';
+    */
+
+   /** @type {HTMLElement} */
+   export let elementRoot;
 
    /**
     * You can set a document to load / save content from given a `fieldName` in the format of `a.b.c`.
@@ -15,6 +20,8 @@
     *
     * The following options data is mostly commented out. For the most part though the values shown for configuration
     * show the default values _or_ in some cases the type of data that you need to set.
+    *
+    * @type {TJSContentEditOptions}
     */
    const options = {
       /**
@@ -24,13 +31,13 @@
       // document: game.items.get('oLODiCTIEblM1QrZ'),   // An item to edit description; note: replace w/ valid doc.
       // fieldName: 'system.description.value',          // Path to data in `a.b.c`; note: this is a v10 field name.
 
-      // button: true      // Show edit button to launch editor when hovered; when false editor is open by default.
+      // button: true,  // Show edit button to launch editor when hovered; when false editor is open by default.
       // classes: ['foo', 'bar'],   // Adds additional classes to `.tjs-editor` element.
       // clickToEdit: true,  // Clicking editor content initializes the editor; hides the edit button.
       // editable: true,   // Explicitly enable / disable editing; default: user is GM or when a document is
                            // assigned the user has ownership.
-      // enrichContent: true  // The default is true, but if you set it to false content is not enriched.
-      // enrichOptions: {}    // Additional `TextEditor.enrichHTML` options. See: EnrichmentOptions
+      // enrichContent: true, // The default is true, but if you set it to false content is not enriched.
+      // enrichOptions: {},   // Additional `TextEditor.enrichHTML` options. See: EnrichmentOptions
 
       // initialSelection: 'start', // The initial selection / cursor position: 'all', 'end', or 'start'.
       // keyCode: 'Enter',    // Defines the key event code to activate the editor when focused.
@@ -41,9 +48,6 @@
       // saveOnBlur: false,      // Saves editor when it blurs / loses focus; useful for inline editing w/ no toolbar.
       // saveOnEnterKey: false,  // Saves editor on <enter> key.
 
-      // saveOnEnterKey: true,  // Saves editor on <enter> key.
-      // saveOnBlur: false,
-
       // styles: { '--tjs-editor-toolbar-background': 'red' }, // Apply any inline styles / CSS variables
    };
 
@@ -51,6 +55,12 @@
     * Just an example that you can also bind the content / enrichedContent. You can also bind Svelte stores.
     */
    let content = 'Hello from content editable!';
+
+   /**
+    * Bound variable to `enrichedContent` prop of TJSContentEdit.
+    * 
+    * @type {string | undefined}
+    */
    let enrichedContent;
 
    $: if (content) { console.log(`! bound content changed: ${content}`) }

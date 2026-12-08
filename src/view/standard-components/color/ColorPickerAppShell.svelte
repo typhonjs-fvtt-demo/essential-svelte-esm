@@ -1,12 +1,18 @@
 <script>
-   import { ApplicationShell }      from '#runtime/svelte/component/application';
+   import { ApplicationShell }            from '#runtime/svelte/component/application';
 
    import {
       TJSColordPicker,
-      TJSColordPickerSavedColors }  from '#standard/component/color/picker-colord';
+      TJSColordPickerSavedColors }        from '#standard/component/color/picker-colord';
 
-   export let elementRoot = void 0;
+   /** 
+    * @import { TJSColordPickerOptions }  from '#standard/component/color/picker-colord';
+    */
 
+   /** @type {HTMLElement} */
+   export let elementRoot;
+
+   /** @type {TJSColordPickerOptions} */
    const options = {
       addons: [TJSColordPickerSavedColors],
       enabled: true,
@@ -29,19 +35,19 @@
 
 <ApplicationShell bind:elementRoot>
    <main>
-      <section class=styled>
+      <section class="tjs-panel-content tjs-panel-content--flex-row">
          <label class=column>Text Input:<input type=checkbox bind:checked={options.hasTextInput}></label>
          <label class=column>Button Bar:<input type=checkbox bind:checked={options.hasButtonBar}></label>
          <label class=column>Addons:<input type=checkbox bind:checked={options.hasAddons}></label>
 
-         <label class=column>Chrome Layout:<input type=checkbox on:change={(e) => options.layout = e.target.checked ? 'chrome' : void 0}></label>
+         <label class=column>Chrome Layout:<input type=checkbox on:change={(e) => options.layout = e.target?.checked ? 'chrome' : void 0}></label>
          <label class=column>Enable Alpha:<input type=checkbox bind:checked={options.hasAlpha}></label>
          <label class=column>Lock Text Format:<input type=checkbox bind:checked={options.lockTextFormat}></label>
          <label class=column>Popup:<input type=checkbox bind:checked={options.isPopup}></label>
          <label class=column>Enabled:<input type=checkbox bind:checked={options.enabled}></label>
       </section>
 
-      <section class=styled>
+      <section class="tjs-panel-content tjs-panel-content--flex-row">
          <label>Format:
             <select bind:value={options.format}>
                <option value=hex>HEX</option>
@@ -60,12 +66,14 @@
          <label>Width: <input type=range min=50 max=400 bind:value={options.width} style="width: 100px"> ({options.width})</label>
       </section>
 
-      <section>
-         <span>Value of the main `color` prop: {typeof color === 'object' ? JSON.stringify(color) : color}</span>
-      </section>
+      <section class="tjs-panel-content tjs-panel-content--flex-col">
+         <section>
+            <span>Value of the main `color` prop: {typeof color === 'object' ? JSON.stringify(color) : color}</span>
+         </section>
 
-      <section>
-         <TJSColordPicker bind:color options={options} />
+         <section>
+            <TJSColordPicker bind:color options={options} />
+         </section>
       </section>
    </main>
 </ApplicationShell>
@@ -101,21 +109,5 @@
 
    span {
       flex: 2;
-   }
-
-   section {
-      clear: both;
-      display: flex;
-      flex-direction: row;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 12px;
-
-      &.styled {
-         background: var(--overlay-background-color);
-         border: var(--overlay-border);
-         border-radius: var(--overlay-border-radius);
-         padding: var(--overlay-padding);
-      }
    }
 </style>

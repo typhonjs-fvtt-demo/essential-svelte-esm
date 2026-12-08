@@ -1,41 +1,19 @@
 <script>
    import { getContext }         from 'svelte';
-   import { derived, get }       from 'svelte/store';
 
    import { ApplicationShell }   from '#runtime/svelte/component/application';
 
-   import { sessionConstants }   from '#constants';
+   /**
+    * @import { External }       from './types';
+    */
 
-   export let elementRoot = void 0;
+   /** @type { HTMLElement } */
+   export let elementRoot;
 
-   const { application } = getContext('#external');
+   /** @type {External} */
+   const { stores } = getContext('#external');
 
-   const storeAddTab = application.reactive.sessionStorage.getStore(sessionConstants.sidebarCustomTab, false);
-   const storeReplaceTab = application.reactive.sessionStorage.getStore(sessionConstants.sidebarReplaceTab, false);
-   const storeRemoveTab = application.reactive.sessionStorage.getStore(sessionConstants.sidebarRemoveTab, false);
-
-   const initialState = [get(storeAddTab), get(storeReplaceTab), get(storeRemoveTab)];
-   let initialized = false;
-
-   // Create a derived store which detects when any boolean state does not match initial state on load.
-   const flagsChanged = derived(
-      [storeAddTab, storeReplaceTab, storeRemoveTab],
-      ([$a, $b, $c], set) =>
-      {
-         if (!initialized)
-         {
-            initialized = true;
-            set(false);
-            return;
-         }
-
-         const current = [$a, $b, $c];
-
-         const changed = current.some((v, i) => v !== initialState[i]);
-         set(changed);
-      },
-      false
-   );
+   const { reloadRequired, tabAdd, tabRemove, tabReplace } = stores;
 </script>
 
 <svelte:options accessors={true}/>
@@ -45,25 +23,26 @@
       Add, remove, replace sidebar tabs with Svelte component implementations. Custom tabs are loaded in Foundry
       `init` hook. Reload Foundry (press F5) to see the sidebar tab changes.
 
-      <div>
-         <span>Enable / disable:</span>
-         {#if $flagsChanged}
-            <span class=reload>Reload Required</span>
-         {/if}
-      </div>
-
-      <label>
-         <span>- Custom tab (before chat):</span>
-         <input type=checkbox bind:checked={$storeAddTab}>
-      </label>
-      <label>
-         <span>- Replace combat tracker tab:</span>
-         <input type=checkbox bind:checked={$storeReplaceTab}>
-      </label>
-      <label>
-         <span>- Remove journal tab:</span>
-         <input type=checkbox bind:checked={$storeRemoveTab}>
-      </label>
+      <fieldset class="tjs-panel-content tjs-panel-content--flex-col">
+         <legend class=tjs-panel-legend>
+            <span>Enable / disable:</span>
+            {#if $reloadRequired}
+               <span class=reload>(Reload Required)</span>
+            {/if}
+         </legend>
+         <label>
+            <span>Add custom tab (before chat):</span>
+            <input type=checkbox bind:checked={$tabAdd}>
+         </label>
+         <label>
+            <span>Remove journal tab:</span>
+            <input type=checkbox bind:checked={$tabRemove}>
+         </label>
+         <label>
+            <span>Replace combat tracker tab:</span>
+            <input type=checkbox bind:checked={$tabReplace}>
+         </label>
+      </fieldset>
    </main>
 </ApplicationShell>
 
@@ -71,17 +50,17 @@
    main {
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: var(--tjs-content-gap);
    }
 
    label {
       display: flex;
       align-items: center;
-      gap: 0.25rem;
+      gap: var(--tjs-content-gap-half);
    }
 
    .reload {
-      margin-left: 2rem;
+      margin-left: var(--tjs-content-gap-half);
       color: red;
       font-weight: bold;
    }

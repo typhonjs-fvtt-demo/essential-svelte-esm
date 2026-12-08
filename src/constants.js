@@ -12,57 +12,53 @@ const constants = {
  * @type {ESSettingConstants} Defines the Foundry game setting keys.
  */
 const settings = {
-   appStateClient: 'appStateClient',
-   sideSlideLayer: 'sideSlideLayer'
+   appStateUser: 'appStateUser',
+   appStateMenuUser: 'appStateMenuUser',
+   sideSlideLayer: 'sideSlideLayer',
+   userItemsArray: 'userItemsArray',
+   worldItemsArray: 'worldItemsArray'
 };
 
 /**
  * @type {ESSessionConstants} Defines all the module session storage static constants.
  */
 const sessionConstants = {
-   appStateClient: `${constants.moduleId}.${settings.appStateClient}`,
-   appStateMenu: `${constants.moduleId}.menus-app-state`,
-   menuScale: `${constants.moduleId}.menus-font-scale`,
-   menuContainerFocus: `${constants.moduleId}.menus-container-focus`,
-   menuKeyForward: `${constants.moduleId}.menus-key-forward`,
-   themeDarkMode: `${constants.moduleId}.theme.dark`,
-   scrollbarState: `${constants.moduleId}.scrollbar-state`,
-   sidebarCustomTab: `${constants.moduleId}.sidebar.custom-tab`,
-   sidebarReplaceTab: `${constants.moduleId}.sidebar.replace-tab`,
-   sidebarRemoveTab: `${constants.moduleId}.sidebar.remove-tab`
+   arrayObject: `${constants.moduleId}.arrayobject-`,
+   menusAppState: `${constants.moduleId}.menus-app-state`,
+   menusUIState: `${constants.moduleId}.menus-ui-state`,
+   sessionAppState: `${constants.moduleId}.session-app-state`,
+   sidebarTabs: `${constants.moduleId}.sidebar-tabs`
 };
-
 
 export { constants, sessionConstants, settings };
 
 /**
  * @typedef {object} ESSessionConstants
  *
- * @property {string} appStateClient Stores the current app state in /src/view/app-state demo.
+ * @property {string} arrayObject Stores all state in /src/view/foundry/game-settings/array-object demo.
  *
- * @property {string} appStateMenu Stores the current app state in /src/view/standard-components/menu demo.
+ * @property {string} menusAppState Stores the app state in /src/view/standard-components/menu demo.
  *
- * @property {string} menuScale Stores the font scale state in `/src/view/standard-components/menu` demo.
+ * @property {string} menusUIState Stores the UI state in /src/view/standard-components/menu demo.
  *
- * @property {string} menuContainerFocus Stores keyboard focus state in `/src/view/standard-components/menu` demo.
+ * @property {string} sessionAppState Stores the app state for `src/view/svelte-application/app-state/session-storage`
+ * demo.
  *
- * @property {string} menuKeyPropagate Stores scroll key propagate state in `/src/view/standard-components/menu` demo.
- *
- * @property {string} themeDarkMode Indicates whether dark mode is enabled.
- *
- * @property {string} scrollbarState Serializes scrollbar height state in `/src/view/standard-components/menu` demo.
- *
- * @property {string} sidebarCustomTab Indicates whether to load a custom Svelte sidebar tab.
- *
- * @property {string} sidebarReplaceTab Indicates whether to replace combat tracker with Svelte sidebar tab.
- *
- * @property {string} sidebarRemoveTab Indicates whether to remove the chat sidebar tab.
+ * @property {string} sidebarTabs Stores sidebar tab state for `src/view/foundry/sidebar/custom-tab` demo.
  */
 
 /**
  * @typedef {object} ESSettingConstants
  *
- * @property {string} appStateClient Stores the current app state in /src/view/app-state demo.
+ * @property {string} appStateUser Stores the current app state in /src/view/svelte-application/app-state demo to
+ * `user` setting.
+ *
+ * @property {string} appStateMenuUser Stores the main menu app state in /src/view/MenuApplication to a `user` setting.
+ * `user` setting.
  *
  * @property {string} sideSlideLayer Stores the props persisted to Foundry settings as an object.
+ *
+ * @property {string} userItemsArray Stores the item entries persisted to a Foundry `user` scope setting as an array.
+ *
+ * @property {string} worldItemsArray Stores the item entries persisted to a Foundry `world` scope setting as an array.
  */

@@ -33,9 +33,31 @@
         }
       },
 
+      "foundry": {
+        "settings": {
+          "array-object": {
+            "item": {
+              "category": "Category",
+              "cost": "Cost",
+              "name": "Name"
+            },
+            "title": {
+              "user": "GameSettingArrayObject (user scope)",
+              "world": "GameSettingArrayObject (world scope)"
+            }
+          },
+          "with-ui": {
+            "title": "TJSGameSettingsWithUI"
+          }
+        }
+      },
+
       "svelte-app": {
         "active-classes": {
           "title": "Reactive App Classes"
+        },
+        "built-in-scroll-container": {
+          "title": "Built-in Scroll Container"
         },
         "container-query": {
           "title": "Container Queries"

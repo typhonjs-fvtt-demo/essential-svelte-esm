@@ -13,11 +13,16 @@ export *                      from './SidebarCustomTabApp.js';
  */
 Hooks.on('init', () =>
 {
-   const addTabEnabled = globalThis.sessionStorage.getItem(sessionConstants.sidebarCustomTab);
-   const replaceTabEnabled = globalThis.sessionStorage.getItem(sessionConstants.sidebarReplaceTab);
-   const removeTabEnabled = globalThis.sessionStorage.getItem(sessionConstants.sidebarRemoveTab);
+   let sidebarTabs = { tabAdd: false, tabRemove: false, tabReplace: false };
 
-   if (addTabEnabled === 'true')
+   try
+   {
+      // @ts-expect-error - Attempt to parse session storage item and set to `sidebarTabs`` state.
+      sidebarTabs = JSON.parse(window.sessionStorage.getItem(sessionConstants.sidebarTabs));
+   }
+   catch { /**/ }
+
+   if (sidebarTabs?.tabAdd)
    {
       FVTTSidebarControl.add({
          id: 'custom-tab',
@@ -35,7 +40,13 @@ Hooks.on('init', () =>
       });
    }
 
-   if (replaceTabEnabled === 'true')
+   // Remove the `journal` tab. Note: removing tabs is not recommended but is possible.
+   if (sidebarTabs?.tabRemove)
+   {
+      FVTTSidebarControl.remove({ id: 'journal' });
+   }
+
+   if (sidebarTabs?.tabReplace)
    {
       FVTTSidebarControl.replace({
          id: 'combat',
@@ -64,11 +75,5 @@ Hooks.on('init', () =>
             hoverCombatant: () => void 0
          }
       });
-   }
-
-   // Remove the `journal` tab. Note: removing tabs is not recommended but is possible.
-   if (removeTabEnabled === 'true')
-   {
-      FVTTSidebarControl.remove({ id: 'journal' });
    }
 });

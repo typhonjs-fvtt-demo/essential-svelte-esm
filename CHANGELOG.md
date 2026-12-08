@@ -1,4 +1,9 @@
 # Changelog
+## Release 0.3.0 (major update)
+- Updated @typhonjs-fvtt/runtime to ['0.3.2'](https://github.com/typhonjs-fvtt-lib/runtime/releases/tag/0.3.2).
+- Updated @typhonjs-fvtt/standard to ['0.3.0'](https://github.com/typhonjs-fvtt-lib/standard/releases/tag/0.3.0).
+- Additional demos and refinement of types.
+
 ## Release 0.2.0 (major update)
 - Updated @typhonjs-fvtt/runtime to ['0.2.0'](https://github.com/typhonjs-fvtt-lib/runtime/releases/tag/0.2.0).
 - Updated @typhonjs-fvtt/standard to ['0.2.0'](https://github.com/typhonjs-fvtt-lib/standard/releases/tag/0.2.0).

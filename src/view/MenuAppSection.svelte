@@ -1,15 +1,25 @@
 <script>
-   import { getContext }   from 'svelte';
+   import { getContext }      from 'svelte';
 
-   import { TJSSvgFolder } from '#standard/component/folder';
+   import { SvelteApp }       from '#runtime/svelte/application';
+   import { isObject }        from '#runtime/util/object';
 
-   export let section = void 0;
+   import { TJSSvgFolder }    from '#standard/component/folder';
 
-   /** @type {import('#runtime/svelte/application').SvelteApp.Context.External} */
-   const { application } = getContext('#external');
+   /** 
+    * @import { TJSFolder }   from '#standard/component/folder';
+    * 
+    * @import { External }    from './types';
+    */
+
+   /** @type {Record<string, any>} */
+   export let section;
+
+   /** @type {External} */
+   const { application, demoApps } = getContext('#external');
 
    /**
-    * @type {import('#standard/component/folder').TJSFolderData}
+    * @type {TJSFolder.Data}
     */
    const folder = {
       label: section.title,
@@ -17,8 +27,9 @@
       store: application.reactive.sessionStorage.getStore(`trl-essential-esm-folder-${section.title}`, false)
    }
 
-   const apps = new Map();
-
+   /**
+    * @param {Record<string, any>}  button -
+    */
    function onClick(button)
    {
       let app;
@@ -29,9 +40,9 @@
          app = button.onPress();
 
          // If an Application is returned then attempt to select an existing app by ID / render it.
-         if (app instanceof Application)
+         if (app instanceof SvelteApp)
          {
-            const existingApp = apps.get(app.id);
+            const existingApp = demoApps.get(app.id);
 
             if (existingApp)
             {
@@ -39,7 +50,7 @@
             }
             else
             {
-               apps.set(app.id, app.render(true, { focus: true }));
+               demoApps.set(app.id, app.render(true, { focus: true }));
             }
          }
       }
@@ -48,7 +59,11 @@
       else if (button.class)
       {
          const NewApplication = button.class;
-         const existingApp = apps.get(NewApplication.defaultOptions.id);
+
+         const options = isObject(button.options) ? button.options : {};
+         const id = options.id ?? NewApplication.defaultOptions.id;
+
+         const existingApp = demoApps.get(id);
 
          if (existingApp)
          {
@@ -56,8 +71,8 @@
          }
          else
          {
-            const app = new NewApplication().render(true, { focus: true });
-            apps.set(NewApplication.defaultOptions.id, app);
+            const app = new NewApplication(options).render(true, { focus: true });
+            demoApps.set(id, app);
          }
       }
    }

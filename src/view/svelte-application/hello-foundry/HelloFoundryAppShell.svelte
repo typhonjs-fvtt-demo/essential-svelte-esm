@@ -46,9 +46,7 @@
 <svelte:options accessors={true}/>
 
 <ApplicationShell bind:elementRoot>
-   <!-- You may use the core style `scrollable` to make the main content scrollable. Another option is
-        `TJSScrollContainer`. -->
-   <main class=scrollable>
+   <main>
       <h1>Hello {message}!</h1>
       <section>
          <label>
@@ -61,7 +59,7 @@
          </label>
       </section>
       <button on:click={onClick}>Launch a modal dialog</button>
-      <div class=container>
+      <div class="tjs-panel-content container">
          Make application:
          <label><input type=checkbox bind:checked={draggable}> Draggable</label>
          <label><input type=checkbox bind:checked={$storeMinimizable}> Minimizable</label>
@@ -90,12 +88,6 @@
          display: flex;
          align-items: center;
          justify-content: center;
-
-         background: var(--overlay-background-color);
-         border: var(--overlay-border);
-         border-radius: var(--overlay-border-radius);
-         padding: var(--overlay-padding);
-
          margin-top: auto;
       }
 

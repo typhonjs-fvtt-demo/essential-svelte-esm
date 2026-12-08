@@ -13,8 +13,10 @@ export class AppStateSessionApp extends SvelteApp
 
       try
       {
+         const appState = sessionStorage.getItem(sessionConstants.sessionAppState);
+
          // Attempt to parse session storage item and set to application state.
-         this.state.set(JSON.parse(sessionStorage.getItem(sessionConstants.appStateClient)));
+         if (appState) { this.state.set(JSON.parse(appState)); }
       }
       catch (err) { /**/ }
    }
@@ -33,7 +35,7 @@ export class AppStateSessionApp extends SvelteApp
          title: 'App State (Reload / Session Storage)',
          resizable: true,
          width: 500,
-         height: 185,
+         height: 'auto',
 
          svelte: {
             class: SessionAppShell,
