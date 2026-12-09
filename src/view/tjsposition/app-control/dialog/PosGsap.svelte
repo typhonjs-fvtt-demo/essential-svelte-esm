@@ -6,10 +6,10 @@
       gsapEasingList,
       GsapCompose }                    from '#runtime/svelte/animate/gsap';
 
-   /** 
+   /**
     * @import { GsapEasingReference }  from '#runtime/svelte/animate/gsap';
     * @import { TJSPosition }          from '#runtime/svelte/store/position';
-    */   
+    */
 
       // Imports the loading code / automatic GSAP plugin registration.
    import '#runtime/svelte/animate/gsap/plugin/CustomEase';
@@ -29,18 +29,18 @@
 
    let duration = 1;
 
-   /** 
+   /**
     * GSAP timeline instance.
-    * 
+    *
     * @type {Record<string, any> | undefined}
-    */   
+    */
    let gsapTimeline;
 
-   /** 
+   /**
     * GSAP tween instance.
-    * 
+    *
     * @type {Record<string, any> | undefined}
-    */   
+    */
    let gsapTween;
 
    /** @type {number} */
@@ -134,10 +134,10 @@
 
    <div>
       <button class=fit-content on:click={gsapTimelineCreate}>New Timeline</button>
-      <button on:click={() => gsapTimeline?.play()}><i class="fas fa-play"></i></button>
-      <button on:click={() => gsapTimeline?.reverse()}><i class="fas fa-backward"></i></button>
-      <button on:click={() => gsapTimeline?.pause()}><i class="fas fa-pause"></i></button>
-      <button on:click={() => gsapTimeline?.restart()}><i class="fas fa-arrow-left"></i></button>
+      <button on:click={() => gsapTimeline?.play()} aria-label="Play"><i class="fas fa-play"></i></button>
+      <button on:click={() => gsapTimeline?.reverse()} aria-label="Reverse"><i class="fas fa-backward"></i></button>
+      <button on:click={() => gsapTimeline?.pause()} aria-label="Pause"><i class="fas fa-pause"></i></button>
+      <button on:click={() => gsapTimeline?.restart()} aria-label="Restart"><i class="fas fa-arrow-left"></i></button>
       <button class=fit-content on:click={gsapWiggle}>Wiggle</button>
    </div>
 </section>

@@ -47,11 +47,11 @@
       </label>
    </div>
    <!-- svelte-ignore a11y-missing-attribute -->
-   <a on:click={() => $selectedIndex--} role=presentation>
+   <a on:click={() => $selectedIndex--} role=presentation aria-label="Left">
       <i class="fas fa-arrow-left"></i>
    </a>
    <!-- svelte-ignore a11y-missing-attribute -->
-   <a on:click={() => $selectedIndex++} role=presentation>
+   <a on:click={() => $selectedIndex++} role=presentation aria-label="Right">
       <i class="fas fa-arrow-right"></i>
    </a>
 </div>

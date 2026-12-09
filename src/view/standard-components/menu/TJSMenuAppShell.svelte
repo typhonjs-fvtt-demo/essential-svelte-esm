@@ -13,12 +13,12 @@
 
    import { sessionConstants }      from '#constants';
 
-   /** 
+   /**
     * @import { TJSScrollContainerData } from '#runtime/svelte/component/container';
-    * 
+    *
     * @import { External }               from './types';
     */
-   
+
    /** @type {HTMLElement} */
    export let elementRoot;
 
@@ -136,6 +136,7 @@
          </p>
          <p>
          Menus:
+         </p>
          <ul>
             <li>`TJSContextMenu` as header button.</li>
             <li>`TJSContextMenu` as context menu / right click in scroll area.</li>

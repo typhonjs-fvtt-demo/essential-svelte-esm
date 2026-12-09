@@ -24,14 +24,14 @@
       <div class=group>
          <button on:click={() => boxStore.animate.position.toLocation()}>AnimateTo Location</button>
          <button on:click={() => boxStore.animate.position.toScaleRot()}>Scale / Rotation</button>
-         <button on:click={() => boxStore.animate.position.cancel()}><i class="fas fa-stop"></i></button>
+         <button on:click={() => boxStore.animate.position.cancel()} aria-label="Stop"><i class="fas fa-stop"></i></button>
       </div>
       <div class=group>
          <button on:click={() => boxStore.animate.gsap.timelineCreate()}>New Timeline</button>
-         <button on:click={() => boxStore.animate.gsap.timelinePlay()}><i class="fas fa-play"></i></button>
-         <button on:click={() => boxStore.animate.gsap.timelineReverse()}><i class="fas fa-backward"></i></button>
-         <button on:click={() => boxStore.animate.gsap.timelinePause()}><i class="fas fa-pause"></i></button>
-         <button on:click={() => boxStore.animate.gsap.timelineRestart()}><i class="fas fa-arrow-left"></i></button>
+         <button on:click={() => boxStore.animate.gsap.timelinePlay()} aria-label="Play"><i class="fas fa-play"></i></button>
+         <button on:click={() => boxStore.animate.gsap.timelineReverse()} aria-label="Reverse"><i class="fas fa-backward"></i></button>
+         <button on:click={() => boxStore.animate.gsap.timelinePause()} aria-label="Pause"><i class="fas fa-pause"></i></button>
+         <button on:click={() => boxStore.animate.gsap.timelineRestart()} aria-label="Restart"><i class="fas fa-arrow-left"></i></button>
          <span style="transform: scale(0.75)"><label><input type=checkbox bind:checked={$storeStagger}>Stagger</label></span>
       </div>
    </div>

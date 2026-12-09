@@ -49,7 +49,7 @@ padding: var(--tjs-panel-padding);
          matching core Foundry styles.
 
          <p>You may use `.tjs-panel-content` with a &lt;fieldset&gt; and `.tjs-panel-legend with &lt;legend&gt; to match
-         the style of Foundry core without additional ceremony. This panel uses the following:
+         the style of Foundry core without additional ceremony. This panel uses the following:</p>
          <pre>
 
 &lt;fieldset class=tjs-panel-content&gt;
