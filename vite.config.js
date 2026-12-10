@@ -28,8 +28,9 @@ export default ({ mode }) =>
    // be the same. Slightly modifying the hash ensures that your package has uniquely scoped styles for all
    // TRL components and makes it easier to review styles in the browser debugger.
    const compilerOptions = mode === 'production' ? {
-      cssHash: ({ hash, css }) => `svelte-${s_SVELTE_HASH_ID}-${hash(css)}`
-   } : {};
+      cssHash: ({ hash, css }) => `svelte-${s_SVELTE_HASH_ID}-${hash(css)}`,
+      compatibility: { componentApi: 4 }
+   } : { compatibility: { componentApi: 4 } };
 
    /** @type {import('vite').UserConfig} */
    return {
@@ -107,7 +108,7 @@ export default ({ mode }) =>
 
       // Necessary when using the dev server for top-level await usage inside TRL.
       optimizeDeps: {
-         esbuildOptions: {
+         rolldownOptions: {
             target: 'es2022'
          }
       },
