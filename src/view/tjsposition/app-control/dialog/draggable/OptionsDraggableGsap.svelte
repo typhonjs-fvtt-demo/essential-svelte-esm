@@ -2,7 +2,7 @@
    import { gsapEasingList }  from '#runtime/svelte/animate/gsap';
    import { slideFade }       from '#runtime/svelte/transition';
 
-   /** 
+   /**
     * @import { Action }      from '#runtime/svelte/animate/gsap';
     */
 
@@ -12,9 +12,9 @@
    /** @type {Action.DraggableGsapOptionsStore} */
    export let options;
 
-   /** 
+   /**
     * Inertia end on grid callback.
-    * 
+    *
     * @type {(coords: {top: number, left: number}) => {top: number, left: number}}
     */
    const tweenEnd = ({ top, left }) => ({ top: Math.round(top / 100) * 100, left: Math.round(left / 100) * 100 });
@@ -37,7 +37,9 @@
       <input type=checkbox bind:checked={options.tween}/>
       <span>Tween:</span>
       <!-- svelte-ignore a11y-missing-attribute -->
-      <a on:click={() => options.resetTweenOptions()} data-tooltip="Reset Tween Options" role=presentation><i class="fas fa-trash"></i></a>
+      <a on:click={() => options.resetTweenOptions()} data-tooltip="Reset Tween Options" role=presentation aria-label="Reset">
+         <i class="fas fa-trash"></i>
+      </a>
    </div>
 
    <div>
@@ -59,7 +61,9 @@
       <input type=checkbox bind:checked={options.inertia}/>
       <span>Inertia:</span>
       <!-- svelte-ignore a11y-missing-attribute -->
-      <a on:click={() => resetInertia()} data-tooltip="Reset Inertia" role=presentation><i class="fas fa-trash"></i></a>
+      <a on:click={() => resetInertia()} data-tooltip="Reset Inertia" role=presentation aria-label="Reset">
+         <i class="fas fa-trash"></i>
+      </a>
    </div>
 
    <div>

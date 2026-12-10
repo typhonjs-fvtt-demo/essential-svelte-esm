@@ -2,9 +2,9 @@
    import { easingList }      from '#runtime/svelte/easing';
    import { slideFade }       from '#runtime/svelte/transition';
 
-   /** 
+   /**
     * @import { TJSPosition } from '#runtime/svelte/store/position';
-    */ 
+    */
 
    /**
     * @type {TJSPosition.Action.DraggableOptionsStore}
@@ -19,7 +19,9 @@
       <input type=checkbox bind:checked={options.tween}/>
       <span>Tween:</span>
       <!-- svelte-ignore a11y-missing-attribute -->
-      <a on:click={() => options.resetTweenOptions()} data-tooltip="Reset Tween Options" role=presentation><i class="fas fa-trash"></i></a>
+      <a on:click={() => options.resetTweenOptions()} data-tooltip="Reset Tween Options" role=presentation aria-label="Reset">
+         <i class="fas fa-trash"></i>
+      </a>
    </div>
 
    <div>

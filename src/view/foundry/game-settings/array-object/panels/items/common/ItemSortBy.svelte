@@ -3,11 +3,11 @@
 
    import { localize }     from '#runtime/util/i18n';
 
-   /** 
+   /**
     * @import { DynReducerHelper }          from '#runtime/svelte/store/reducer';
-    * 
+    *
     * @import { WritableDataPropertyKeys }  from '#runtime/util/object';
-    * 
+    *
     * @import {
     *    ItemContext,
     *    ItemEntryData }                    from '#arrayObjectContext';
@@ -62,7 +62,7 @@
       role=button
       >
    {localize(`EssentialESM.apps.foundry.settings.array-object.item.${prop}`)}
-   <i class={getIcon($sortBy)} />
+   <i class={getIcon($sortBy)}></i>
 </span>
 
 <style lang=scss>
