@@ -1,16 +1,20 @@
 import { svelte }             from '@sveltejs/vite-plugin-svelte';
-
-import {
-   postcssConfig,
-   terserConfig }             from '#runtime/rollup';
-
 import { sveltePreprocess }   from 'svelte-preprocess';
+
+import { postcssConfig }      from '#runtime/rollup';
 
 import moduleJSON             from './module.json' with { type: 'json' };
 
 // ATTENTION!
 // Please modify the below variables: s_SVELTE_HASH_ID appropriately.
 
+// Main Foundry VTT server port.
+const s_FOUNDRY_PORT = 30000;
+
+// Vite dev server port.
+const s_FOUNDRY_PORT_DEV = 30001;
+
+// Package path / ID.
 const s_PACKAGE_ID = `modules/${moduleJSON.id}`;
 
 // A short additional string to add to Svelte CSS hash values to make yours unique. This reduces the amount of
@@ -28,14 +32,13 @@ export default ({ mode }) =>
    // be the same. Slightly modifying the hash ensures that your package has uniquely scoped styles for all
    // TRL components and makes it easier to review styles in the browser debugger.
    const compilerOptions = mode === 'production' ? {
-      cssHash: ({ hash, css }) => `svelte-${s_SVELTE_HASH_ID}-${hash(css)}`,
-      compatibility: { componentApi: 4 }
-   } : { compatibility: { componentApi: 4 } };
+      cssHash: ({ hash, css }) => `svelte-${s_SVELTE_HASH_ID}-${hash(css)}`
+   } : {};
 
    /** @type {import('vite').UserConfig} */
    return {
-      root: 'src/',                    // Source location / esbuild root.
-      base: `/${s_PACKAGE_ID}/dist`,   // Base module path that 30001 / served dev directory.
+      root: 'src/',                    // Source location.
+      base: `/${s_PACKAGE_ID}/dist`,   // Base module path / served dev directory.
       publicDir: false,                // No public resources to copy.
       cacheDir: '../.vite-cache',      // Relative from root directory.
 
@@ -43,10 +46,6 @@ export default ({ mode }) =>
          // Used in bundling particularly during development. If you npm-link packages to your project add them here.
          dedupe: ['svelte'],
          conditions: ['browser', 'import']
-      },
-
-      esbuild: {
-         target: ['es2022']
       },
 
       css: {
@@ -64,23 +63,23 @@ export default ({ mode }) =>
       // resources served with this particular Vite configuration. Modify the proxy rule as necessary for your
       // static resources / project.
       server: {
-         port: 30001,
-         open: '/game',
+         port: s_FOUNDRY_PORT_DEV,
+         open: false, //'/game',
          proxy: {
             // Serves static files from main Foundry server.
-            [`^(/${s_PACKAGE_ID}/(assets|lang|packs|dist/${moduleJSON.id}.css))`]: 'http://localhost:30000',
+            [`^(/${s_PACKAGE_ID}/(assets|lang|packs|dist/${moduleJSON.id}.css))`]: `http://localhost:${s_FOUNDRY_PORT}`,
 
             // All other paths besides package ID path are served from main Foundry server.
-            [`^(?!/${s_PACKAGE_ID}/)`]: 'http://localhost:30000',
+            [`^(?!/${s_PACKAGE_ID}/)`]: `http://localhost:${s_FOUNDRY_PORT}`,
 
             // Rewrite incoming `module-id.js` request from Foundry to the dev server `index.js`.
             [`/${s_PACKAGE_ID}/dist/${moduleJSON.id}.js`]: {
-               target: `http://localhost:30001/${s_PACKAGE_ID}/dist`,
+               target: `http://localhost:${s_FOUNDRY_PORT_DEV}/${s_PACKAGE_ID}/dist`,
                rewrite: () => '/index.js',
             },
 
             // Enable socket.io from main Foundry server.
-            '/socket.io': { target: 'ws://localhost:30000', ws: true }
+            '/socket.io': { target: `ws://localhost:${s_FOUNDRY_PORT}`, ws: true }
          }
       },
 
@@ -89,15 +88,14 @@ export default ({ mode }) =>
          emptyOutDir: false,
          sourcemap: s_SOURCEMAPS,
          brotliSize: true,
-         minify: s_COMPRESS ? 'terser' : false,
+         minify: s_COMPRESS ? 'oxc' : false,
          target: ['es2022'],
-         terserOptions: s_COMPRESS ? { ...terserConfig(), ecma: 2022 } : void 0,
          lib: {
             entry: './index.js',
             formats: ['es'],
             fileName: moduleJSON.id
          },
-         rollupOptions: {
+         rolldownOptions: {
             output: {
                // Rewrite the default style.css to a more recognizable file name.
                assetFileNames: (assetInfo) =>
@@ -115,6 +113,7 @@ export default ({ mode }) =>
 
       plugins: [
          svelte({
+            configFile: '../svelte.config.js',
             compilerOptions,
             preprocess: sveltePreprocess()
          })
